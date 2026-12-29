@@ -1,0 +1,36 @@
+public abstract class Vehicle {
+    protected String brand;
+    protected int year;
+
+    Driver driver;
+
+    public Vehicle(String brand, int year) {
+        this.brand = brand;
+        this.year = year;
+        this.driver = null;
+    }
+
+    public void setDriver(Driver driver) {
+        this.driver = driver;
+    }
+
+    public Driver getDriver() {
+        return driver;
+    }
+
+    public abstract void startEngine();
+
+    public abstract void stopEngine();
+
+    public void displayInfo() {
+        System.out.println("Vehicle: " + brand + " (" + year + ")");
+    }
+
+    public void displayDriverInfo() {
+        if (driver == null) {
+            System.out.println("Driver: unassigned (null)");
+        } else {
+            driver.displayDriverInfo();
+        }
+    }
+}
